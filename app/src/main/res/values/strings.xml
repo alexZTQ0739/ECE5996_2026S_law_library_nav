@@ -1,0 +1,4 @@
+<resources>
+    <string name="app_name">QRCScanner</string>
+    <string name="gps_signal_format">GPS Signal: %1$s (%2$.1f m)</string>
+</resources>
