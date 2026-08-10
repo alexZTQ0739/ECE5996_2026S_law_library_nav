@@ -1,5 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
     xmlns:tools="http://schemas.android.com/tools"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
@@ -11,16 +12,16 @@
         android:id="@+id/tv_current_floor"
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
+        android:layout_marginBottom="8dp"
         android:text="Current Floor: 3"
         android:textSize="18sp"
-        android:textStyle="bold"
-        android:layout_marginBottom="8dp" />
+        android:textStyle="bold" />
 
     <LinearLayout
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
-        android:orientation="horizontal"
-        android:layout_marginBottom="8dp">
+        android:layout_marginBottom="8dp"
+        android:orientation="horizontal">
 
         <Button
             android:id="@+id/btn_floor_down"
@@ -33,68 +34,128 @@
             android:id="@+id/btn_floor_up"
             android:layout_width="0dp"
             android:layout_height="wrap_content"
-            android:layout_weight="1"
             android:layout_marginStart="8dp"
+            android:layout_weight="1"
             android:text="Floor +" />
     </LinearLayout>
 
-    <TextView
-        android:layout_width="wrap_content"
+
+    <androidx.appcompat.widget.SwitchCompat
+        android:id="@+id/switch_wheelchair_friendly"
+        android:layout_width="match_parent"
         android:layout_height="wrap_content"
-        android:text="Start (example: 3:LAB1 or 3:1,2)"
-        android:textStyle="bold"
-        android:layout_marginBottom="4dp" />
+        android:layout_marginBottom="8dp"
+        android:text="Wheelchair Friendly"
+        android:textSize="16sp"
+        app:showText="false" />
 
     <LinearLayout
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
-        android:orientation="horizontal"
-        android:layout_marginBottom="10dp">
+        android:layout_marginBottom="6dp"
+        android:orientation="horizontal">
 
         <EditText
             android:id="@+id/et_start"
             android:layout_width="0dp"
             android:layout_height="wrap_content"
             android:layout_weight="1"
-            android:hint="3:LAB1"
+            android:hint="Start: 3:10,20"
             android:inputType="text" />
 
         <Button
             android:id="@+id/btn_search_start"
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
-            android:layout_marginStart="8dp"
+            android:layout_marginStart="6dp"
             android:text="Set Start" />
-    </LinearLayout>
 
-    <TextView
-        android:layout_width="wrap_content"
-        android:layout_height="wrap_content"
-        android:text="Destination (example: 2:OFFICE or 2:8,8)"
-        android:textStyle="bold"
-        android:layout_marginBottom="4dp" />
+        <Button
+            android:id="@+id/btn_clear_start"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginStart="6dp"
+            android:text="Clear" />
+    </LinearLayout>
 
     <LinearLayout
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
-        android:orientation="horizontal"
-        android:layout_marginBottom="12dp">
+        android:layout_marginBottom="8dp"
+        android:orientation="horizontal">
 
         <EditText
             android:id="@+id/et_dest"
             android:layout_width="0dp"
             android:layout_height="wrap_content"
             android:layout_weight="1"
-            android:hint="2:OFFICE"
+            android:hint="Destination: 2:8,8"
             android:inputType="text" />
 
         <Button
             android:id="@+id/btn_search_dest"
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
-            android:layout_marginStart="8dp"
+            android:layout_marginStart="6dp"
             android:text="Set Dest" />
+
+        <Button
+            android:id="@+id/btn_clear_dest"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginStart="6dp"
+            android:text="Clear" />
     </LinearLayout>
+
+    <TextView
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:text="Predefined area shutdown"
+        android:textStyle="bold" />
+
+    <EditText
+        android:id="@+id/et_area_id"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:hint="Area ID, e.g. HALL_A"
+        android:inputType="textCapCharacters"
+        android:singleLine="true" />
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="horizontal">
+
+        <Button
+            android:id="@+id/btn_close_area_id"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_weight="1"
+            android:text="Close ID" />
+
+        <Button
+            android:id="@+id/btn_open_area_id"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_marginStart="4dp"
+            android:layout_weight="1"
+            android:text="Reopen ID" />
+
+        <Button
+            android:id="@+id/btn_show_area_ids"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_marginStart="4dp"
+            android:layout_weight="1"
+            android:text="Show IDs" />
+    </LinearLayout>
+
+    <Button
+        android:id="@+id/btn_clear_closed_areas"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginBottom="8dp"
+        android:text="Clear All Shutdowns" />
 
     <com.example.qrcscanner.GridMapView
         android:id="@+id/mapView"
@@ -103,34 +164,92 @@
         android:layout_weight="1"
         android:background="#FFFFFF" />
 
-    <Button
-        android:id="@+id/btn_scan_wifi"
+    <LinearLayout
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
-        android:text="Scan Nearby WiFi"
-        android:layout_marginBottom="8dp" />
-    <Button
-        android:id="@+id/btn_locate_wifi"
-        android:layout_width="wrap_content"
-        android:layout_height="wrap_content"
-        android:text="Locate by WiFi" />
-    <Button
-        android:id="@+id/btn_export_csv"
-        android:layout_width="wrap_content"
-        android:layout_height="wrap_content"
-        android:text="Export CSV" />
+        android:orientation="horizontal">
+
+        <Button
+            android:id="@+id/btn_scan_wifi"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_weight="1"
+            android:text="Scan WiFi" />
+
+        <Button
+            android:id="@+id/btn_locate_wifi"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_weight="1"
+            android:text="Locate" />
+
+        <Button
+            android:id="@+id/btn_export_csv"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_weight="1"
+            android:text="Export" />
+    </LinearLayout>
 
     <TextView
         android:id="@+id/tv_wifi_results"
         android:layout_width="match_parent"
-        android:layout_height="120dp"
+        android:layout_height="90dp"
         android:background="#EEEEEE"
-        android:padding="8dp"
-        android:text="Nearby WiFi will appear here"
-        android:textSize="12sp"
-        android:scrollbars="vertical"
         android:fadeScrollbars="false"
         android:overScrollMode="always"
-        android:layout_marginBottom="8dp" />
+        android:padding="8dp"
+        android:scrollbars="vertical"
+        android:text="Nearby WiFi will appear here"
+        android:textSize="12sp" />
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="horizontal">
+
+        <Button
+            android:id="@+id/btn_manage_wifi"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_weight="1"
+            android:text="Manage WiFi" />
+
+        <Button
+            android:id="@+id/btn_test_wifi_csv"
+            android:visibility="gone"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_weight="1"
+            android:text="Test WiFi CSV" />
+    </LinearLayout>
+
+    <Button
+        android:id="@+id/btn_view_prediction_scans"
+        android:visibility="gone"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:text="View Prediction Scan History" />
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="horizontal">
+
+        <Button
+            android:id="@+id/btn_export_prediction_log"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_weight="1"
+            android:text="Export Prediction Log" />
+
+        <Button
+            android:id="@+id/btn_clear_prediction_log"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_marginStart="4dp"
+            android:layout_weight="1"
+            android:text="Clear Prediction Log" />
+    </LinearLayout>
 
 </LinearLayout>

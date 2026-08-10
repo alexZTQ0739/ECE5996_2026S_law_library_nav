@@ -23,6 +23,7 @@ public class GridMapView extends View {
     private boolean isPanning = false;
 
     private boolean[][] blocked;
+    private boolean[][] closedAreas;
     private int[] startRC, destRC;
     private List<int[]> pathCells;
 
@@ -30,6 +31,7 @@ public class GridMapView extends View {
 
     private final Paint paintGrid = new Paint();
     private final Paint paintBlocked = new Paint();
+    private final Paint paintClosed = new Paint();
     private final Paint paintPath = new Paint();
     private final Paint paintStart = new Paint();
     private final Paint paintDest = new Paint();
@@ -70,6 +72,7 @@ public class GridMapView extends View {
 
         paintGrid.setStyle(Paint.Style.STROKE);
         paintBlocked.setStyle(Paint.Style.FILL);
+        paintClosed.setStyle(Paint.Style.FILL);
         paintPath.setStyle(Paint.Style.FILL);
         paintStart.setStyle(Paint.Style.FILL);
         paintDest.setStyle(Paint.Style.FILL);
@@ -77,6 +80,7 @@ public class GridMapView extends View {
 
         paintGrid.setARGB(60, 0, 0, 0);
         paintBlocked.setARGB(255, 60, 60, 60);
+        paintClosed.setARGB(210, 255, 140, 0);
         paintPath.setARGB(200, 0, 0, 255);
         paintStart.setARGB(255, 0, 255, 0);
         paintDest.setARGB(255, 255, 0, 0);
@@ -116,12 +120,14 @@ public class GridMapView extends View {
 
     public void bindData(int gridSize,
                          boolean[][] blocked,
+                         boolean[][] closedAreas,
                          int[] startRC,
                          int[] destRC,
                          List<int[]> pathCells) {
 
         this.gridSize = gridSize;
         this.blocked = blocked;
+        this.closedAreas = closedAreas;
         this.startRC = startRC;
         this.destRC = destRC;
         this.pathCells = pathCells;
@@ -159,6 +165,25 @@ public class GridMapView extends View {
                             left + cellSizePx,
                             top + cellSizePx,
                             paintBlocked
+                    );
+                }
+            }
+        }
+
+        // temporary closed areas
+        if (closedAreas != null) {
+            for (int r = 0; r < gridSize; r++) {
+                for (int c = 0; c < gridSize; c++) {
+                    if (!closedAreas[r][c]) continue;
+
+                    float left = c * cellSizePx;
+                    float top = r * cellSizePx;
+                    canvas.drawRect(
+                            left,
+                            top,
+                            left + cellSizePx,
+                            top + cellSizePx,
+                            paintClosed
                     );
                 }
             }

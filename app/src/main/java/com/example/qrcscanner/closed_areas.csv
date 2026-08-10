@@ -1,0 +1,4 @@
+area_id,corner_1,corner_2
+HALL_A,"2:10,20","2:15,30"
+LAB_ZONE,"3:5,8","3:12,18"
+STAIR_EAST,"2:30,40","2:36,46"
